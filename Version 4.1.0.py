@@ -427,6 +427,7 @@ class DocFormatChecker:
 
     # 运行检测
     def run(self):
+        # 选择文件，若未选择文件，打印提示信息，返回；否则，检查文件格式，若文件格式不符合预期，打印错误信息，返回；否则，生成检测报告，打印报告路径，返回
         file_path = self.select_file()
         if not file_path:
             print("未选择文件")
