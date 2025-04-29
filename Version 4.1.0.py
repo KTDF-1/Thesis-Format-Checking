@@ -337,19 +337,24 @@ class DocFormatChecker:
     # 检查段落格式是否符合预期
     def _check_paragraph_format(self, para, rule, idx):
         fmt = para.paragraph_format
+         # 将 None 转换为 Pt(0)
+        space_before = rule['space_before'] if rule['space_before'] is not None else Pt(0)
+        space_after = rule['space_after'] if rule['space_after'] is not None else Pt(0)
+        first_line_indent = rule['first_line_indent'] if rule['first_line_indent'] is not None else Pt(0)
+
         # 若实际格式与预期不符，将错误信息添加到错误列表中
-        if fmt.space_before != rule['space_before']:
-            error_msg = f"格式错误 第{idx + 1}段: 段前间距应为{rule['space_before']}，实际为{fmt.space_before}"
+        if fmt.space_before != space_before:
+            error_msg = f"格式错误 第{idx + 1}段: 段前间距应为{space_before}，实际为{fmt.space_before}"
             self.format_errors.append(error_msg)
             self.errors.append(error_msg)
         # 若实际格式与预期不符，将错误信息添加到错误列表中
-        if fmt.space_after != rule['space_after']:
-            error_msg = f"格式错误 第{idx + 1}段: 段后间距应为{rule['space_after']}，实际为{fmt.space_after}"
+        if fmt.space_after != space_after:
+            error_msg = f"格式错误 第{idx + 1}段: 段后间距应为{space_after}，实际为{fmt.space_after}"
             self.format_errors.append(error_msg)
             self.errors.append(error_msg)
         # 若实际格式与预期不符，将错误信息添加到错误列表中
-        if fmt.first_line_indent != rule['first_line_indent']:
-            error_msg = f"格式错误 第{idx + 1}段: 首行缩进应为{rule['first_line_indent']}，实际为{fmt.first_line_indent}"
+        if fmt.first_line_indent != first_line_indent:
+            error_msg = f"格式错误 第{idx + 1}段: 首行缩进应为{first_line_indent}，实际为{fmt.first_line_indent}"
             self.format_errors.append(error_msg)
             self.errors.append(error_msg)
 
